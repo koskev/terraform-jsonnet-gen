@@ -413,7 +413,7 @@ fn write_import_file(dir: impl AsRef<Path>) -> Result<()> {
     let mut renderer = JsonnetRenderer::new();
     renderer.add_line("{");
     for (filename, name) in imports {
-        renderer.add_line(format!("  {}:: (import '{}'),", name, filename,));
+        renderer.add_line(format!("  '{}':: (import '{}'),", name, filename,));
     }
 
     renderer.add_line("}");
